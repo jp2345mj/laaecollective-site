@@ -210,6 +210,26 @@
    }
   },
   {
+   "slug": "gamebond-nightlife",
+   "name": "GameBond Nightlife",
+   "cat": "games",
+   "age": "18+",
+   "color": "#3a2a6e",
+   "plat": [
+    "phone",
+    "tv"
+   ],
+   "platforms": "TV browser · Phones",
+   "pair": "gamebond-party",
+   "tagline": "Party games for adults, 18 and older.",
+   "desc": "GameBond Nightlife is the grown-up side of GameBond Party: party games made for adults, 18 and older.\n\nHOW IT WORKS\n- Start a room on a TV or in a browser\n- Everyone joins with the room code on their own phone\n- Play together, in one room or across homes\n\nFOR ADULTS ONLY\nGameBond Nightlife is for players aged 18 and older. For family game night, see GameBond Party.",
+   "site": {
+    "label": "Play at",
+    "name": "gamebondnightlife.party",
+    "url": "https://gamebondnightlife.party"
+   }
+  },
+  {
    "slug": "arcade-music-studio",
    "name": "Arcade Music Studio",
    "cat": "tools",
