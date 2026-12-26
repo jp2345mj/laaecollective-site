@@ -161,17 +161,18 @@
    "slug": "easy-tv-share-receiver",
    "name": "Easy TV Share - Receiver",
    "cat": "tools",
-   "age": "Fire TV",
+   "age": "Coming soon",
    "color": "#2f6fd0",
    "plat": [
     "tv"
    ],
    "platforms": "Fire TV",
    "tagline": "The Fire TV half of Easy TV Share: it shows your iPhone screen and plays its sound on the TV.",
-   "desc": "Easy TV Share is two free apps that work as a pair: Easy TV Share on your iPhone, and Easy TV Share - Receiver on your Fire TV.\n\nHOW IT WORKS\n- Open the Receiver on your Fire TV\n- Scan the code on the TV with your iPhone camera\n- Your iPhone screen and sound show up on the TV\n\nGET IT\nOn your Fire TV, search the Appstore for Easy TV Share - Receiver.",
+   "desc": "Easy TV Share is two free apps that work as a pair: Easy TV Share on your iPhone, and Easy TV Share - Receiver on your Fire TV.\n\nHOW IT WORKS\n- Open the Receiver on your Fire TV\n- Scan the code on the TV with your iPhone camera\n- Your iPhone screen and sound show up on the TV\n\nThe Receiver is not available yet.",
    "privacy": "tvmirror-privacy-v.1.0.html",
    "support": "https://forms.gle/zALusrFc1BenF3FV6",
-   "pair": "easy-tv-share"
+   "pair": "easy-tv-share",
+   "soon": true
   },
   {
    "slug": "easy-tv-share-browser",
