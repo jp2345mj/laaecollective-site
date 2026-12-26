@@ -177,6 +177,9 @@ def about_page():
 </section>
 <section class="wrap sec"><h2>How we work</h2>
 <p class="lead">We make what is needed, not what is quickest to make. Three things shape every product before we build it, and we let the evidence decide.</p>
+<div class="bg"><h3>Where these habits come from</h3>
+<p>Behind the studio is more than ten years of product management in healthcare technology: communication tools that hospital care teams depend on, where a feature has to be right before it ships. That work meant sitting with the people who use the product, turning what they need into clear requirements, and working side by side with designers and engineers until it was done properly.</p>
+<p>Add a computer science background and formal training in agile product management, and you get the way we work today, whether the product is a hospital tool or a toddler's first game.</p></div>
 <div class="svc three">
 <div><i class="n n1">1</i><h3>User research</h3><p>We start with the people who will use it. We watch how they play and work, listen to what gets in their way, and test early versions with real users, including our own kids.</p></div>
 <div><i class="n n2">2</i><h3>Product strategy</h3><p>We decide what belongs in a product and what does not: who it is for, the problem it solves, and what has to be right in the first version.</p></div>
