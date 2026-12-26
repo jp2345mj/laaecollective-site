@@ -1,9 +1,10 @@
 # LAAE Collective website (new laaecollective.com)
-Static site, built 2026-12-25. NOT published yet. Old site is still the GoDaddy builder page.
+Static site, built 2026-12-25. PUBLISHED 2026-12-25 to GitHub Pages: repo jp2345mj/laaecollective-site (public), live at https://jp2345mj.github.io/laaecollective-site/ . Push to main = auto publish (.github/workflows/pages.yml). laaecollective.com still points at the GoDaddy builder until the owner changes DNS; then set the custom domain: `gh api -X PUT repos/jp2345mj/laaecollective-site/pages -f cname=laaecollective.com`, and later `-F https_enforced=true`.
 
 - Build: `python3 build.py` -> `site/` (home, about/, apps/<slug>/, 404, sitemap). Preview: `cd site && python3 -m http.server 8765`.
 - Apps list and text: `data/apps.json` (add an app = one entry + `site/assets/apps/<slug>/icon.jpg`, `shot1..5.jpg`). App Store text/links come from `data/store_meta.json` (public iTunes lookup).
 - Look: modeled on gamebond.party (same fonts, tiles, chips, shapes) but white. Styles `site/assets/style.css`.
 - Contact form: `site.form_access_key` in apps.json is empty, so the form opens the visitor's email app (support@laaecollective.com). Put a Web3Forms access key there to get emails from the form.
-- Owner rules: ask before publishing anything; list only apps already public in a store. Left out on purpose: GameBond Party, GameBond Nightlife, Kiddie Tracks, Paddock, The Floor is Lava.
-- Not done: hosting choice and publish, DNS change at GoDaddy (keep MX/email records), Amazon store links, Squish has no Play link (page not public).
+- 2026-12-25 second pass (committed locally, NOT pushed until the owner says yes): title 'Independent strategy and development studio', 'What we do' services section, platform filters (phone / tv / desktop), 5 more pages chosen by the owner: Easy TV Share - Receiver, GameBond Party (links to gamebond.party), and Coming soon pages for Easy TV Share Browser, Arcade Music Studio, Staffline. Arcade Music Studio copy must keep the 'audio and video you own or have the right to use' wording; never mention downloading from sites. Apps without an icon use `noicon` initials.
+- Owner rules: ask before publishing anything; list only apps already public in a store. Still left out: GameBond Nightlife, Kiddie Tracks, Paddock, The Floor is Lava.
+- Not done: DNS change at GoDaddy (keep MX/email records), Web3Forms key, Amazon store links, Squish has no Play link (page not public).

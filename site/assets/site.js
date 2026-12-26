@@ -1,12 +1,17 @@
 (function () {
-  // Filter chips
-  var chips = document.querySelectorAll('.filter');
-  chips.forEach(function (b) {
+  // Filter chips: type and platform work together
+  var sel = { f: 'all', p: 'all' };
+  document.querySelectorAll('.filter').forEach(function (b) {
     b.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); });
+      var k = b.dataset.f ? 'f' : 'p';
+      sel[k] = b.dataset[k];
+      b.parentNode.querySelectorAll('.filter').forEach(function (c) { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); });
+      var shown = 0;
       document.querySelectorAll('#apps .card').forEach(function (c) {
-        c.hidden = !(b.dataset.f === 'all' || c.dataset.cat === b.dataset.f);
+        var ok = (sel.f === 'all' || c.dataset.cat === sel.f) && (sel.p === 'all' || c.dataset.plat.split(' ').indexOf(sel.p) >= 0);
+        c.hidden = !ok; if (ok) shown++;
       });
+      var none = document.getElementById('none'); if (none) none.hidden = shown > 0;
     });
   });
   // Contact form

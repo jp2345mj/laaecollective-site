@@ -5,13 +5,14 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(f'{ROOT}/data/apps.json'))
 META = json.load(open(f'{ROOT}/data/store_meta.json'))
 S, CATS, APPS = D['site'], D['categories'], D['apps']
+PLATS = D['platforms']
 LEGAL = 'https://jp2345mj.github.io/terms-conditions/'
 e = html.escape
 for a in APPS:
     m = META.get(a['slug'], {})
     a.setdefault('desc', m.get('desc', a['tagline']))
     a['ios'] = m.get('ios')
-    a['shots'] = m.get('shots', 0)
+    a['shots'] = m.get('shots', 0) or len([f for f in os.listdir(f"{ROOT}/site/assets/apps/{a['slug']}") if f.startswith('shot')]) if os.path.isdir(f"{ROOT}/site/assets/apps/{a['slug']}") else 0
     a['playurl'] = 'https://play.google.com/store/apps/details?id=' + a['play'] if a.get('play') else None
 
 def desc_html(t):
@@ -38,10 +39,21 @@ def desc_html(t):
 def chip(a):
     return CATS[a['cat']] + ('' if a['age'] == 'Kids' else ' · ' + a['age'])
 
+def plats(a):
+    return a.get('platforms') or ' · '.join(p for p, ok in (('iPhone & iPad', a['ios']), ('Android', a['playurl'])) if ok)
+
+def icon(a, base, cls='', size=112):
+    if a.get('noicon'):
+        return f'<span class="mono {cls}" aria-hidden="true">{e(a["noicon"])}</span>'
+    return f'<img class="{cls}" src="{base}assets/apps/{a["slug"]}/icon.jpg" alt="" width="{size}" height="{size}" loading="lazy">'
+
 def badges(a, cls=''):
     b = ''
     if a['ios']: b += f'<a class="store {cls}" href="{a["ios"]}" rel="noopener"><span>Download on the</span>App Store</a>'
     if a['playurl']: b += f'<a class="store {cls}" href="{a["playurl"]}" rel="noopener"><span>Get it on</span>Google Play</a>'
+    if a.get('site'): b += f'<a class="store {cls}" href="{a["site"]["url"]}" rel="noopener"><span>{e(a["site"]["label"])}</span>{e(a["site"]["name"])}</a>'
+    if a.get('soon'): b += '<span class="soon">Coming soon</span>'
+    if not b: b = f'<span class="soon avail">Available on {e(plats(a))}</span>'
     return b
 
 def page(title, desc, body, base, canonical=''):
@@ -60,7 +72,7 @@ def page(title, desc, body, base, canonical=''):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="{base or './'}"><span class="mark" aria-hidden="true"></span>{e(S['name'])}</a>
-<nav aria-label="Main"><a href="{base}#apps">Apps</a><a href="{base}about/">About</a><a class="navbtn" href="{base}#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="{base}#apps">Apps</a><a href="{base}#services">Services</a><a href="{base}about/">About</a><a class="navbtn" href="{base}#contact">Contact</a></nav>
 </div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap foot">
@@ -73,30 +85,41 @@ def page(title, desc, body, base, canonical=''):
 </body></html>'''
 
 def card(a, base=''):
-    plats = ' · '.join(p for p, ok in (('iPhone & iPad', a['ios']), ('Android', a['playurl'])) if ok)
-    return f'''<a class="card" data-cat="{a['cat']}" href="{base}apps/{a['slug']}/" style="--c:{a['color']}">
-<span class="tile"><span class="tag">{chip(a)}</span><img src="{base}assets/apps/{a['slug']}/icon.jpg" alt="" width="112" height="112" loading="lazy"></span>
-<h3>{e(a['name'])}</h3><p>{e(a['tagline'])}</p><span class="plats">{plats}</span></a>'''
+    return f'''<a class="card" data-cat="{a['cat']}" data-plat="{' '.join(a['plat'])}" href="{base}apps/{a['slug']}/" style="--c:{a['color']}">
+<span class="tile"><span class="tag">{chip(a)}</span>{icon(a, base)}</span>
+<h3>{e(a['name'])}</h3><p>{e(a['tagline'])}</p><span class="plats">{e(plats(a))}</span></a>'''
 
 def home():
-    icons = ''.join(f'<img src="assets/apps/{a["slug"]}/icon.jpg" alt="" width="88" height="88">' for a in APPS)
+    icons = ''.join(f'<img src="assets/apps/{a["slug"]}/icon.jpg" alt="" width="88" height="88">' for a in APPS if not a.get('noicon') and not a.get('pair'))
+    pchips = ''.join(f'<button class="filter" data-p="{k}" aria-pressed="false">{v}</button>' for k, v in PLATS.items())
+    live = len([a for a in APPS if not a.get('soon')])
     chips = '<button class="filter on" data-f="all" aria-pressed="true">All</button>' + ''.join(
         f'<button class="filter" data-f="{k}" aria-pressed="false"><i class="dot d-{k}"></i>{v}</button>' for k, v in CATS.items())
     opts = ''.join(f'<option>{e(a["name"])}</option>' for a in APPS)
     body = f'''
 <section class="hero"><div class="wrap">
-<p class="eyebrow">Independent app studio</p>
+<p class="eyebrow">{e(S['eyebrow'])}</p>
 <h1>{e(S['tagline'])}</h1>
 <p class="lead">{e(S['intro'])}</p>
 <div class="cta"><a class="btn primary" href="#apps">See our apps</a><a class="btn" href="#contact">Contact us</a></div>
 <div class="iconrow" aria-hidden="true">{icons}</div>
 </div></section>
-<section id="apps" class="wrap sec"><h2>Our apps</h2>
-<div class="filters" role="group" aria-label="Filter apps">{chips}</div>
+<section id="apps" class="wrap sec"><h2>What we have made</h2>
+<div class="filters" role="group" aria-label="Filter by type">{chips}</div>
+<div class="filters pf" role="group" aria-label="Filter by platform"><button class="filter on" data-p="all" aria-pressed="true">Every platform</button>{pchips}</div>
+<p id="none" hidden>Nothing here yet for that mix. Try another filter.</p>
 <div class="grid">{''.join(card(a) for a in APPS)}</div></section>
+<section id="services" class="wrap sec"><h2>What we do</h2>
+<p class="lead">We build our own products, and we take on strategy and development work for others.</p>
+<div class="svc">
+<div><i class="n n1">1</i><h3>Product strategy</h3><p>Shaping an idea into something people will use: who it is for, what goes in the first version, and how it reaches the stores.</p></div>
+<div><i class="n n2">2</i><h3>Phone and tablet apps</h3><p>iPhone, iPad and Android apps and games, from the first sketch to the App Store, Google Play and Amazon Appstore.</p></div>
+<div><i class="n n3">3</i><h3>Mac and PC applications</h3><p>Desktop applications and games for Mac and Windows, including tools that work with your own audio and video.</p></div>
+<div><i class="n n4">4</i><h3>TV apps and casting</h3><p>Roku channels and Fire TV apps, and casting a phone or a computer screen to the TV with picture and sound together.</p></div>
+</div><a class="btn primary" href="#contact">Talk to us about a project</a></section>
 <section id="about"><div class="wrap sec about">
 <div><h2>About us</h2><p>{e(S['name'])} is a small, family-run studio named after four sisters. We keep learning, and we make things that solve a problem or bring a little joy.</p><a class="btn" href="about/">Read our story</a></div>
-<ul class="facts"><li><b>{len(APPS)}</b> apps in the stores</li><li><b>No ads</b> in our kids' games</li><li><b>Private</b> by design, with clear policies</li></ul>
+<ul class="facts"><li><b>{live}</b> apps and games out now</li><li><b>No ads</b> in our kids' games</li><li><b>Private</b> by design, with clear policies</li></ul>
 </div></section>
 <section id="contact" class="wrap sec contact"><div><h2>Contact us</h2>
 <p>Questions, feedback or a problem with one of our apps? Send us a note and we will reply by email.</p>
@@ -104,13 +127,13 @@ def home():
 <form id="cform" novalidate>
 <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
 <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
-<label>About<select name="app"><option>General question</option>{opts}</select></label>
+<label>About<select name="app"><option>General question</option><option>A project for us</option>{opts}</select></label>
 <label>Message<textarea name="message" rows="5" required maxlength="4000"></textarea></label>
 <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn primary" type="submit">Send message</button>
 <p id="cstatus" role="status" aria-live="polite"></p>
 </form></section>'''
-    return page(f"{S['name']}: apps and games for kids, families and couples", S['intro'], body, '')
+    return page(f"{S['name']}: {S['eyebrow'].lower()}", S['intro'], body, '')
 
 def app_page(a):
     base = '../../'
@@ -119,15 +142,16 @@ def app_page(a):
     if a.get('privacy'): links.append(f'<a href="{LEGAL}{a["privacy"]}" rel="noopener">Privacy policy</a>')
     if a.get('support'): links.append(f'<a href="{a["support"]}" rel="noopener">Help form</a>')
     links.append(f'<a href="{base}#contact">Contact us</a>')
-    more = ''.join(card(o, base) for o in APPS if o['cat'] == a['cat'] and o is not a)[:6000]
+    more = ''.join(card(o, base) for o in ([x for x in APPS if x['slug'] == a.get('pair')] + [x for x in APPS if x['cat'] == a['cat'] and x is not a and x['slug'] != a.get('pair')])[:4])
     body = f'''
 <section class="apphero" style="--c:{a['color']}"><div class="wrap apphead">
-<img class="appicon" src="{base}assets/apps/{a['slug']}/icon.jpg" alt="{e(a['name'])} icon" width="160" height="160">
+{icon(a, base, 'appicon', 160)}
 <div><a class="back" href="{base}#apps">← All apps</a><span class="chip">{chip(a)}</span>
 <h1>{e(a['name'])}</h1><p class="lead">{e(a['tagline'])}</p>
+<p class="platline">{e(plats(a))}</p>
 <div class="stores">{badges(a)}</div></div>
 </div></section>
-<section class="wrap shots" aria-label="Screenshots"><div class="strip" tabindex="0">{shots}</div></section>
+{f'<section class="wrap shots" aria-label="Screenshots"><div class="strip" tabindex="0">{shots}</div></section>' if shots else ''}
 <section class="wrap sec appbody"><article class="desc"><h2>About this app</h2>{desc_html(a['desc'])}</article>
 <aside><h2>Get it</h2><div class="stores col">{badges(a)}</div><h2>Help and policies</h2><div class="alinks">{''.join(links)}</div></aside></section>
 {f'<section class="wrap sec"><h2>More like this</h2><div class="grid">{more}</div></section>' if more else ''}'''
