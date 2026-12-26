@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://laaecollective.com/sitemap.xml
