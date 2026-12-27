@@ -256,9 +256,8 @@
    ],
    "platforms": "Mac · PC",
    "soon": true,
-   "noicon": "AM",
    "tagline": "Turn music and video you own into dance step charts and karaoke tracks, from one library.",
-   "desc": "Arcade Music Studio is a desktop app for people who love rhythm games and karaoke nights at home.\n\nONE LIBRARY, TWO WAYS TO PLAY\nAdd a song once. The studio makes dance step charts at several difficulty levels, and a karaoke track with timed lyrics and pitch.\n\nCHECKED AGAINST THE MUSIC\nEvery chart is checked against the real audio, so steps land on the beat and lyrics line up with the singing.\n\nYOUR OWN MUSIC AND VIDEO ONLY\nArcade Music Studio is for audio and video that you own, or that you have the right to use. You are responsible for having the rights to everything you add. It is not a tool for copying or sharing other people's work, and it comes with no songs.\n\nIt is still being built and is not available to download yet."
+   "desc": "Arcade Music Studio is a desktop app for people who love rhythm games and karaoke nights at home.\n\nADD YOUR MUSIC YOUR WAY\nPaste a link to music or videos you have posted online, such as your own YouTube uploads, or add MP3 and MP4 files from your computer. A playlist link lists every song so you can pick the ones you want.\n\nONE LIBRARY, TWO WAYS TO PLAY\nAdd a song once. The studio makes dance step charts at several difficulty levels, and a karaoke track with timed lyrics and pitch.\n\nCHECKED AGAINST THE MUSIC\nEvery chart is compared with the real audio, and timing that looks off is adjusted for you.\n\nYOUR OWN MUSIC AND VIDEO ONLY\nArcade Music Studio is for audio and video that you own, or that you have the right to use. You are responsible for having the rights to everything you add. It is not a tool for copying or sharing other people's work, and it comes with no songs.\n\nSongs in the picture are by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0.\n\nIt is still being built and is not available to download yet."
   },
   {
    "slug": "staffline",
@@ -271,9 +270,8 @@
    ],
    "platforms": "Mac · PC",
    "soon": true,
-   "noicon": "St",
    "tagline": "A music runner that builds its levels from your own songs.",
-   "desc": "Staffline is a rhythm runner for Mac and PC.\n\nBRING YOUR OWN MUSIC\nPoint the game at MP3 or MP4 files you already have. It listens to each song and makes the level itself, with no internet needed.\n\nRUN, JUMP AND SLIDE\nSwitch lanes, jump and slide in time with the music. Play from the side or from behind the runner, from Easy to Expert.\n\nCHASE THE HIGH SCORE\nEvery song keeps its own top ten, arcade style, with three initials.\n\nYOUR JUKEBOX\nSearch and sort your whole song library, with cover art read from your files.\n\nStaffline is still being built and is not available yet."
+   "desc": "Staffline is a rhythm runner for Mac and PC.\n\nBRING YOUR OWN MUSIC\nPoint the game at MP3 or MP4 files you already have. It listens to each song and makes the level itself, with no internet needed.\n\nRUN, JUMP AND SLIDE\nSwitch lanes, jump and slide in time with the music. Play from the side or from behind the runner, from Easy to Expert.\n\nCHASE THE HIGH SCORE\nEvery song keeps its own top ten, arcade style, with three initials.\n\nMAKE IT YOUR OWN\nPick the moves you want, from glides and spins to floating long notes, or play with notes only. Change any level in the built-in editor, and switch between Neon and Steampunk.\n\nYOUR JUKEBOX\nSearch and sort your whole song library, with cover art read from your files.\n\nSongs in the pictures: Fantasia Fantasia, Kawai Kitsune and Reawakening by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0.\n\nStaffline is still being built and is not available yet."
   }
  ],
  "platforms": {
