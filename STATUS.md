@@ -9,3 +9,4 @@ Static site, built 2026-12-25. PUBLISHED 2026-12-25 to GitHub Pages: repo jp2345
 - Owner rules: ask before publishing anything; list only apps already public in a store. Still left out: GameBond Nightlife, Kiddie Tracks, Paddock, The Floor is Lava.
 - Not done: DNS change at GoDaddy (keep MX/email records), Web3Forms key, Amazon store links, Squish has no Play link (page not public).
 - 2026-12-26: owner asked to update the site with new pictures: GameBond Party (frog icon, Game Show screenshots from store/screenshots_show), GameBond Nightlife (fox icon), Toddler Pals (plush icon + docs/appstore/new/iphone). Published. Life games, Squish and MixoPop keep their old store pictures: no new-look store screenshot sets existed yet.
+- 2026-12-26: added a Jukebox page on the owner's request (Coming soon, `noicon` Jb: final name and icon not chosen; Showtime, Hi-Fi and Night Shift pictures). Wide screenshots no longer stretch on phones (`.strip img`).

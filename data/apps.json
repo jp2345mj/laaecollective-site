@@ -230,6 +230,22 @@
    }
   },
   {
+   "slug": "jukebox",
+   "name": "Jukebox",
+   "cat": "tools",
+   "age": "Coming soon",
+   "color": "#0f7f78",
+   "plat": [
+    "desktop",
+    "tv"
+   ],
+   "platforms": "Windows PC · Roku",
+   "soon": true,
+   "noicon": "Jb",
+   "tagline": "Your own music and videos on the big screen, with party games and a phone remote for everyone.",
+   "desc": "Jukebox turns a Windows PC into the music machine for your home.\n\nYOUR WHOLE LIBRARY\nPoint it at the songs and music videos you already have. Search as you type, build a queue, save playlists and play full screen. Add your favorite live radio streams too.\n\nPHONES ARE THE REMOTE\nScan the code and anyone on your Wi-Fi can pick the next song from a phone. Nothing to install.\n\nGAME NIGHT, BUILT IN\nPlay Mystery Track with songs from your own library, answer quiz questions, or spin the wheel in Letter Detective. Everyone plays from their own phone, and the scores show on the big screen.\n\nTHREE LOOKS\nPick Showtime, Hi-Fi or Night Shift, and the PC, the phones and the TV all change together.\n\nROKU CHANNEL\nA Roku channel puts Jukebox on the TV while the music stays on your PC.\n\nYOUR OWN MUSIC ONLY\nJukebox is for music and video that you own or have the right to play. It comes with no songs.\n\nJukebox is still being finished and is not available to download yet."
+  },
+  {
    "slug": "arcade-music-studio",
    "name": "Arcade Music Studio",
    "cat": "tools",

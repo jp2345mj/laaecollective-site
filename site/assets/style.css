@@ -60,7 +60,7 @@ textarea{resize:vertical}input:focus,select:focus,textarea:focus{outline:none;bo
 .store{display:inline-flex;flex-direction:column;justify-content:center;min-height:58px;min-width:180px;padding:6px 22px;border-radius:16px;background:#17102e;color:#fff;font-weight:800;font-size:1.15rem;line-height:1.15;text-decoration:none;transition:background-color .15s}
 .store span{font-size:.72rem;font-weight:500;opacity:.85}.store:hover{background:var(--accent)}
 .strip{display:flex;gap:14px;overflow-x:auto;padding:6px 6px 26px;scroll-snap-type:x proximity;scrollbar-color:var(--line) transparent}
-.strip img{height:clamp(340px,52vw,520px);width:auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);scroll-snap-align:start;flex:none}
+.strip img{height:auto;max-height:clamp(340px,52vw,520px);width:auto;max-width:100%;align-self:flex-start;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);scroll-snap-align:start;flex:none}
 .appbody{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:20px;padding-top:24px;align-items:start}
 .desc,.appbody aside{background:var(--card);border-radius:var(--r);padding:28px}
 .desc h3{margin-top:1.5em}.desc ul{padding-left:1.2em;margin:0 0 1em}.desc p,.desc li{color:var(--muted)}
