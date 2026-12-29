@@ -200,9 +200,8 @@
    ],
    "platforms": "Fire TV · Roku · Mac · PC",
    "soon": true,
-   "noicon": "TV",
    "tagline": "A simple web browser for your TV, and a way to cast your Mac or PC browser to Roku and Fire TV.",
-   "desc": "Easy TV Share Browser brings the web to the big screen.\n\nON YOUR FIRE TV\nA real, simple browser. Scan a code to type the address on your phone, or use the remote and the on-screen keyboard. Your recent sites wait for you as big buttons.\n\nFROM YOUR MAC OR PC\nCast a browser window from your computer to a Roku or Fire TV, with the picture and the sound kept together.\n\nWORKS WITH JUKEBOX XD\nPick Jukebox XD in the browser on your PC and put your music, videos and party games on a Roku.\n\nWe are still testing it on real TVs. It is not available to download yet."
+   "desc": "Easy TV Share Browser brings the web to the big screen.\n\nON YOUR FIRE TV\nA real, simple browser. Scan a code to type the address on your phone, or use the remote and the on-screen keyboard. Your recent sites wait for you as big buttons.\n\nFROM YOUR MAC OR PC\nCast a browser window from your computer to a Roku or Fire TV, with the picture and the sound kept together.\n\nWORKS WITH JUKEBOX XD\nPick Jukebox XD in the browser on your PC and put your music, videos and party games on a Roku.\n\nWe are still testing it. It is not available to download yet."
   },
   {
    "slug": "gamebond-party",
