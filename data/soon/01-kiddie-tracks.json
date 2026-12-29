@@ -1,0 +1,18 @@
+{
+ "slug": "kiddie-tracks",
+ "name": "Kiddie Tracks",
+ "cat": "kids",
+ "age": "Coming soon",
+ "color": "#2e9fd6",
+ "plat": [
+  "phone",
+  "desktop"
+ ],
+ "platforms": "iPhone & iPad · Android · PC",
+ "soon": true,
+ "tagline": "A candy-colored racing game made for little hands.",
+ "desc": "Kiddie Tracks is a happy racing game for little kids. Pick a cuddly animal pal, choose a ride and zoom through bright levels.\n\nWHAT IS IN IT\n- Auto-Go drives forward, so little ones only need to steer\n- Animal pals and rides in many colors\n- Race cars, boats, trains and snowy slides\n- Cups, trophies and silly hats to collect\n- No ads and no accounts\n\nNot available yet.",
+ "privacy": "kiddie-tracks-privacy-v.1.0.html",
+ "terms": "kiddie-tracks-terms-v.1.0.html",
+ "wide": true
+}

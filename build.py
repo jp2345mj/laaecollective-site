@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Builds the static site into site/ from data/apps.json. Run: python3 build.py"""
-import json, html, os, re
+import json, html, os, re, glob
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(f'{ROOT}/data/apps.json'))
 META = json.load(open(f'{ROOT}/data/store_meta.json'))
 S, CATS, APPS = D['site'], D['categories'], D['apps']
 PLATS = D['platforms']
+# Coming soon drafts: one file each in data/soon/, so any one can be dropped on its own.
+APPS += [json.load(open(f)) for f in sorted(glob.glob(f'{ROOT}/data/soon/*.json'))]
 LEGAL = 'https://jp2345mj.github.io/terms-conditions/'
 e = html.escape
 for a in APPS:
@@ -147,6 +149,7 @@ def app_page(a):
     shots = ''.join(f'<img src="{base}assets/apps/{a["slug"]}/shot{i}.jpg" alt="{e(a["name"])} screenshot {i}" loading="lazy" height="900">' for i in range(1, a['shots'] + 1))
     links = []
     if a.get('privacy'): links.append(f'<a href="{LEGAL}{a["privacy"]}" rel="noopener">Privacy policy</a>')
+    if a.get('terms'): links.append(f'<a href="{LEGAL}{a["terms"]}" rel="noopener">Terms of use</a>')
     if a.get('support'): links.append(f'<a href="{a["support"]}" rel="noopener">Help form</a>')
     links.append(f'<a href="{base}#contact">Contact us</a>')
     more = ''.join(card(o, base) for o in ([x for x in APPS if x['slug'] == a.get('pair')] + [x for x in APPS if x['cat'] == a['cat'] and x is not a and x['slug'] != a.get('pair')])[:4])
@@ -158,7 +161,7 @@ def app_page(a):
 <p class="platline">{e(plats(a))}</p>
 <div class="stores">{badges(a)}</div></div>
 </div></section>
-{f'<section class="wrap shots" aria-label="Screenshots"><div class="strip" tabindex="0">{shots}</div></section>' if shots else ''}
+{f'<section class="wrap shots" aria-label="Screenshots"><div class="strip{" wide" if a.get("wide") else ""}" tabindex="0">{shots}</div></section>' if shots else ''}
 <section class="wrap sec appbody"><article class="desc"><h2>About this app</h2>{desc_html(a['desc'])}</article>
 <aside><h2>Get it</h2><div class="stores col">{badges(a)}</div><h2>Help and policies</h2><div class="alinks">{''.join(links)}</div></aside></section>
 {f'<section class="wrap sec"><h2>More like this</h2><div class="grid">{more}</div></section>' if more else ''}'''

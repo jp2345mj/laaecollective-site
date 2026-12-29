@@ -101,6 +101,20 @@
    ]
   },
   {
+   "slug": "lava-escape",
+   "name": "The Floor is Lava! Escape!",
+   "cat": "games",
+   "age": "4+",
+   "color": "#e8551f",
+   "tagline": "Hop your friends from cushion to cushion before the lava rises. Five games in one app.",
+   "privacy": "lavahop-privacy-v.1.0.html",
+   "terms": "lavahop-terms-v.1.0.html",
+   "support": "https://forms.gle/eRVtodj7VHg3TKV2A",
+   "plat": [
+    "phone"
+   ]
+  },
+  {
    "slug": "gamebond",
    "name": "GameBond",
    "cat": "games",

@@ -1,0 +1,16 @@
+{
+ "slug": "sweet-siege",
+ "name": "Sweet Siege",
+ "cat": "games",
+ "age": "Coming soon",
+ "color": "#e2486f",
+ "plat": [
+  "phone",
+  "desktop"
+ ],
+ "platforms": "iPhone & iPad · Mac",
+ "soon": true,
+ "tagline": "A candy toy battle game: build on your cake and lead your army.",
+ "desc": "Sweet Siege is a battle game in a world of candy. Build up your cake, send out your sweet troops and outsmart the other side.\n\nWHAT YOU DO\n- Build mills and barracks on your own cake\n- Lead squads, vehicles and flyers\n- Squads beat flyers, flyers beat vehicles, vehicles beat squads\n- Knock down the other cake or hold the wells\n- Play against the computer\n\nNot available yet.",
+ "wide": true
+}

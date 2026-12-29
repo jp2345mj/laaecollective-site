@@ -1,0 +1,16 @@
+{
+ "slug": "wobbly-takeout",
+ "name": "Wobbly Takeout",
+ "cat": "games",
+ "age": "Coming soon",
+ "color": "#e9642b",
+ "plat": [
+  "phone",
+  "desktop"
+ ],
+ "platforms": "iPhone & iPad · Mac & PC",
+ "soon": true,
+ "tagline": "Deliver hot food around town without toppling the tower.",
+ "desc": "Wobbly Takeout is a food delivery driving game. Load up at a kitchen, stack the orders high and drive them to hungry neighbors.\n\nWHAT YOU DO\n- Pick up orders and choose where to go first\n- Drift, boost and hop through the streets\n- Catch dishes that wobble off the tower\n- Earn coins and stars before the shift ends\n- Choose your driver and vehicle\n\nNot available yet.",
+ "wide": true
+}
