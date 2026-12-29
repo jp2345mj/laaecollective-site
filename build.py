@@ -15,6 +15,13 @@ for a in APPS:
     a['shots'] = m.get('shots', 0) or len([f for f in os.listdir(f"{ROOT}/site/assets/apps/{a['slug']}") if f.startswith('shot')]) if os.path.isdir(f"{ROOT}/site/assets/apps/{a['slug']}") else 0
     a['playurl'] = 'https://play.google.com/store/apps/details?id=' + a['play'] if a.get('play') else None
 
+NAMES = ['Fire TV', 'TV', 'Mac', 'PC', 'iPhone', 'iPad', 'Jukebox XD', 'Roku']
+def heading(l):
+    """SHOUTED heading -> sentence case, keeping product names right."""
+    l = l.capitalize()
+    for n in NAMES: l = re.sub(rf'\b{n}\b', n, l, flags=re.I)
+    return l
+
 def desc_html(t):
     out = []
     for block in re.split(r'\n\s*\n', t.strip()):
@@ -29,7 +36,7 @@ def desc_html(t):
                 if para: flush()
                 items.append(bullet.group(1))
             elif len(l) < 60 and l.upper() == l and re.search('[A-Z]', l):
-                flush(); out.append(f'<h3>{e(l.capitalize())}</h3>')
+                flush(); out.append(f'<h3>{e(heading(l))}</h3>')
             else:
                 if items: flush()
                 para.append(l)
