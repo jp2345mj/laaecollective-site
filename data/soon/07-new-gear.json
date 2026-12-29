@@ -1,0 +1,13 @@
+{
+ "slug": "new-gear",
+ "name": "New Gear",
+ "cat": "games",
+ "age": "Coming soon",
+ "color": "#1565bd",
+ "plat": ["desktop"],
+ "platforms": "Windows PC",
+ "soon": true,
+ "tagline": "Race from the Australian outback to snowy mountain passes across 64 courses.",
+ "desc": "Start at the back of a 20-car field and work your way into the top ten to advance. Save your nitro for a straight or use it to steal a place before the finish. Every dent makes the next corner a little trickier.\n\nON THE GRID\n- Race 64 courses across 16 regions\n- Choose Amateur, Professional or Championship difficulty\n- Spend prize money on better tires, armor and engine upgrades\n- Switch between Natural and Illustrated graphics\n- Share the screen with a friend in horizontal split-screen races\n\nComing soon to Windows PC.",
+ "wide": true
+}
